@@ -27,14 +27,19 @@ A SQL backend is what makes batch edits fast. This screenshot shows what the dat
 One feature I wanted was alphabetized tags. This text-based review compares the new tag order to the tags being replaced.
 
 ![Sample output of reloading alphabetized tags..png](https://github.com/shawnlatta-lab/FlickrPhotoManagerUtility/blob/0ee6d75568bfabd6f80440da9f3204e8d465780c/Sample%20output%20of%20reloading%20alphabetized%20tags..png)
-## Areas of focus (built and being tweaked)
 
-- Albums
-- Database
-- EXIF
-- Geotags
-- Photos
-- Tags
+## Areas of focus (always in development)
+
+- **Photo commands:** Photo data loads. The FastAPI server must be running.
+- **Album commands:** Album data loads, pushes, and downloads.
+- **Tag commands:** Tag data loads, rebuilds, and refreshes.
+- **Push & sync commands (local → Flickr):** Push local edits to Flickr and keep the `*_synced` shadow tables accurate.
+- **EXIF commands:** EXIF data loads. Flickr has no EXIF write API, so this is local awareness only.
+- **Geo commands:** Geo data loads. Flickr has no geo write in this suite, so this is awareness only.
+- **Maintenance & cleanup commands:** Deleted-photo detection, orphan cleanup, suspect-date finders, and file replacement.
+- **Local file date & EXIF tools:** Work on photo files on disk. Most need `exiftool` on PATH (default `C:\exiftool\exiftool.exe` for `sync_exif_dates_local_disk.py`).
+- **Local viewer / query server:** Reads the local SQLite database only. No Flickr credentials needed.
+- **Data integrity commands:** Data cleanup.
 
 Example: a PowerShell session running a Python script to download geotag data from Flickr.
 
